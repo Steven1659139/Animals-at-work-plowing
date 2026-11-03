@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- Les comportements des bêtes de trait dans l'arbre de pensée des animaux.
+
+       Ils entrent par le crochet d'insertion que vanilla réserve aux mods
+       (ThinkNode_SubtreesByTag, insertTag Animal_PreWander, dans
+       Core/ThinkTreeDefs/Animal.xml), et non plus par un patch XPath. Un
+       patch vise un nœud précis de l'arbre, et ce nœud appartient à tout le
+       monde : Animals Logic remplace le bloc Haul (ThinkNode_ChancePerHour_
+       Constant) par sa propre classe pour régler la fréquence du rangement.
+       Chargé avant nous, il faisait échouer nos quatre insertions, et les
+       bêtes harnachées étaient menées au champ sans jamais travailler. Le
+       bloc Forage, essayé avant lui, n'existe pas sans Odyssey. Le crochet,
+       lui, n'a rien à chercher : le jeu y rattache tous les ThinkTreeDef qui
+       portent son insertTag, quel que soit l'ordre de chargement et quoi que
+       les autres mods aient fait de l'arbre.
+
+       Place dans l'arbre : juste après le bloc « do useful things for the
+       colony » (accouplement, câlins, errance, rangement, Forage, Dig), et
+       avant la flânerie. C'est la place d'avant à un détail près : Forage et
+       Dig (Odyssey, bêtes dressées) passent désormais avant nos tâches au
+       lieu d'après. Les besoins (SatisfyBasicNeeds) restent servis plus haut.
+
+       Autre gain : un ThinkTreeDef à part ne met plus l'arbre vanilla en
+       danger. Une classe introuvable (versions dépareillées de deux modules)
+       ne rejette que cet arbre-ci, et plus l'arbre « Animal » entier, ce qui
+       figeait tous les animaux de la partie.
+
+       L'ordre des JobGivers entre eux est sans importance : une bête ne porte
+       qu'un attelage à la fois, donc un seul répond. Aucune condition de
+       dressage : chaque JobGiver ne répond que pour une bête de trait
+       (BeteDeTrait.Is : bête de somme, extension de def ou réglage du joueur)
+       qu'un colon a menée dehors (en service) et équipée d'un harnais et de
+       l'attelage de sa tâche. -->
+  <ThinkTreeDef>
+    <defName>AAW_BetesDeTrait</defName>
+    <insertTag>Animal_PreWander</insertTag>
+    <!-- Devant les autres mods accrochés au même crochet : une bête que le
+         joueur a équipée et menée au champ est là pour travailler, pas pour
+         les passe-temps qu'ils proposent à une bête oisive. -->
+    <insertPriority>100</insertPriority>
+    <thinkRoot Class="ThinkNode_Priority">
+      <subNodes>
+
+        <!-- La bête au travail : labour, charrette (charger plusieurs piles,
+             livrer), déneigement. -->
+        <li Class="ThinkNode_Tagger">
+          <tagToGive>TrainedAnimalBehavior</tagToGive>
+          <subNodes>
+            <li Class="AnimalsAtWork.Plowing.JobGiver_Labourer" />
+            <li Class="AnimalsAtWork.Plowing.JobGiver_Charretier" />
+            <li Class="AnimalsAtWork.Plowing.JobGiver_Deneigeur" />
+          </subNodes>
+        </li>
+
+        <!-- Le chien de berger qui mène les bêtes de trait au champ et les
+             ramène. Ce nœud est déclaré ici, et non par le module Herding
+             Dogs qui possède pourtant le dressage, pour que le nœud et la
+             classe JobGiver_Meneur voyagent toujours ensemble : MayRequire ne
+             vérifie que la présence du mod, jamais celle de la classe, et un
+             Herding Dogs annonçant le nœud devant un Plowing qui ne
+             connaissait pas encore la classe laissait un type introuvable.
+             MayRequire fait disparaître le bloc entier si Herding Dogs est
+             absent, et avec lui la référence à son dressage AAW_Troupeau, qui
+             ne serait alors pas résolue. -->
+        <li Class="ThinkNode_ConditionalTrainableCompleted" MayRequire="royaltea.animalsatwork.herding">
+          <trainable>AAW_Troupeau</trainable>
+          <subNodes>
+            <li Class="ThinkNode_Tagger">
+              <tagToGive>TrainedAnimalBehavior</tagToGive>
+              <subNodes>
+                <li Class="AnimalsAtWork.Plowing.JobGiver_Meneur" />
+              </subNodes>
+            </li>
+          </subNodes>
+        </li>
+
+      </subNodes>
+    </thinkRoot>
+  </ThinkTreeDef>
+
+</Defs>

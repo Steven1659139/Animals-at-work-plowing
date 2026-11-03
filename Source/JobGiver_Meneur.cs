@@ -11,13 +11,13 @@ namespace AnimalsAtWork.Plowing
     // mains, le colon reste nécessaire pour ça. Le partage est donc : le colon
     // équipe la bête dans l'enclos, le chien fait l'aller-retour jusqu'au champ.
     //
-    // Ce nœud n'est jamais atteint sans le module Herding Dogs : il est inséré
-    // dans l'arbre de pensée sous la condition de son dressage AAW_Troupeau, et
-    // MayRequire l'efface si le module est absent. C'est bien nous qui posons ce
-    // patch (Patches/Patch_ArbrePensee_Meneur.xml) et non Herding Dogs, alors
-    // que le dressage lui appartient : la classe doit voyager avec le nœud qui
-    // la nomme, sans quoi une version dépareillée des deux mods fait rejeter
-    // l'arbre « Animal » vanilla en entier. Voir le commentaire du patch.
+    // Ce nœud n'est jamais atteint sans le module Herding Dogs : il est déclaré
+    // dans notre arbre de pensée (Defs/ThinkTreeDefs/ArbresPensee_Trait.xml)
+    // sous la condition de son dressage AAW_Troupeau, et MayRequire l'efface si
+    // le module est absent. C'est bien nous qui déclarons ce nœud et non
+    // Herding Dogs, alors que le dressage lui appartient : la classe doit
+    // voyager avec le nœud qui la nomme, sans quoi une version dépareillée des
+    // deux mods laisse un type introuvable. Voir le commentaire de l'arbre.
     public class JobGiver_Meneur : ThinkNode_JobGiver
     {
         protected override Job TryGiveJob(Pawn dog)
