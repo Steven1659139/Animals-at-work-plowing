@@ -9,7 +9,7 @@ namespace AnimalsAtWork.Plowing
     {
         static PlowingInit()
         {
-            new Harmony("royaltea.animalsatwork.plowing").PatchAll();
+            new Harmony("royaltea.animalsatwork.plowing").PatchAll(typeof(PlowingInit).Assembly);
             Log.Message("[Animals at Work — Plowing] Assembly chargée, patch Harmony actif.");
         }
     }
