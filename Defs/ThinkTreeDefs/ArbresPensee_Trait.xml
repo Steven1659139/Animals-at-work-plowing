@@ -11,10 +11,12 @@
        Constant) par sa propre classe pour régler la fréquence du rangement.
        Chargé avant nous, il faisait échouer nos quatre insertions, et les
        bêtes harnachées étaient menées au champ sans jamais travailler. Le
-       bloc Forage, essayé avant lui, n'existe pas sans Odyssey. Le crochet,
-       lui, n'a rien à chercher : le jeu y rattache tous les ThinkTreeDef qui
-       portent son insertTag, quel que soit l'ordre de chargement et quoi que
-       les autres mods aient fait de l'arbre.
+       bloc Forage, essayé avant lui, est bien là même sans Odyssey au moment
+       des patchs (MayRequire est évalué après, vérifié en jeu), mais un autre
+       mod peut le retirer tout autant. Le crochet, lui, n'a rien à chercher :
+       le jeu y rattache tous les ThinkTreeDef qui portent son insertTag, quel
+       que soit l'ordre de chargement et quoi que les autres mods aient fait de
+       l'arbre.
 
        Place dans l'arbre : juste après le bloc « do useful things for the
        colony » (accouplement, câlins, errance, rangement, Forage, Dig), et

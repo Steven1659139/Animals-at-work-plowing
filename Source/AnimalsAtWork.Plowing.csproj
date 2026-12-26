@@ -10,6 +10,9 @@
     <RootNamespace>AnimalsAtWork.Plowing</RootNamespace>
     <LangVersion>latest</LangVersion>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <!-- Un dossier intermédiaire par cible : les deux cibles compilent en même
+         temps, et avec un dossier commun la DLL 1.7 pouvait finir dans 1.6. -->
+    <IntermediateOutputPath>obj/$(Configuration)/$(TargetFramework)/</IntermediateOutputPath>
     <GenerateDependencyFile>false</GenerateDependencyFile>
     <DebugType>none</DebugType>
     <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
